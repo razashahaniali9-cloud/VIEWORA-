@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d18">
+<title>VIEWORA — Watch. Create. Earn.</title>
+<style>
+:root{--bg:#090d18;--panel:#121a2b;--panel2:#18233a;--text:#f5f7ff;--muted:#9ba8c2;--accent:#7867ff;--cyan:#35d6c4;--line:#26324a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif}
+header{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 5%;background:#0d1321;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.brand{font-weight:900;font-size:25px;letter-spacing:1.5px;color:#fff}.brand span{color:var(--accent)}
+nav{display:flex;gap:25px}nav a{color:#c5cce0;text-decoration:none;font-size:14px}nav a:hover{color:white}
+.actions{display:flex;gap:10px;align-items:center}.btn{border:0;border-radius:10px;padding:11px 16px;background:var(--accent);color:white;font-weight:700;cursor:pointer}.btn.secondary{background:#202b43;border:1px solid #35415d}.menu{display:none}
+.hero{padding:65px 7%;background:radial-gradient(ellipse at 80% 20%,#30266c 0,transparent 42%),linear-gradient(115deg,#141d36,#0c1220 70%);display:grid;grid-template-columns:1.2fr .8fr;gap:25px;align-items:center;min-height:340px}
+.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(36px,5vw,58px);line-height:1.06;margin:14px 0}.hero p{color:#bdc7dc;max-width:530px;line-height:1.7}.hero-art{height:220px;border:1px solid #514a91;border-radius:24px;background:linear-gradient(135deg,#31266d,#1a4560);display:grid;place-items:center;font-size:74px;box-shadow:0 20px 70px #0008}
+.wrap{max-width:1250px;margin:auto;padding:30px 5%}.section-head{display:flex;justify-content:space-between;align-items:center;margin:12px 0 20px}.section-head h2{margin:0;font-size:23px}.muted{color:var(--muted);font-size:13px}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px}.chip{padding:8px 14px;border-radius:30px;background:#151e30;border:1px solid var(--line);color:#cbd3e5;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.video{background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden}.thumb{height:165px;display:grid;place-items:center;font-size:43px;position:relative;background:linear-gradient(135deg,#34336f,#1c6470)}.thumb.two{background:linear-gradient(135deg,#713c70,#263e75)}.thumb.three{background:linear-gradient(135deg,#754b29,#344d71)}.play{width:48px;height:48px;border-radius:50%;background:#ffffffdb;color:#17152b;display:grid;place-items:center;font-size:19px}.duration{position:absolute;right:10px;bottom:10px;background:#050812cc;border-radius:5px;padding:4px 7px;font-size:11px}.vbody{padding:14px}.vbody h3{margin:0 0 8px;font-size:15px}.vmeta{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}.panel h2{margin:0 0 8px;font-size:20px}.panel p{color:var(--muted);font-size:13px;line-height:1.6}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.stat{background:#0c1423;padding:14px;border-radius:10px}.stat strong{display:block;font-size:20px}.stat small{color:var(--muted)}
+input{width:100%;padding:12px;margin:7px 0 12px;border-radius:9px;border:1px solid #35415d;background:#0b1220;color:white}label{font-size:12px;color:#cbd3e5}
+.notice{border:1px solid #4a4778;background:#191b38;padding:13px;border-radius:10px;color:#c8c8f4;font-size:12px;line-height:1.5;margin-top:15px}
+footer{border-top:1px solid var(--line);padding:28px 5%;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:760px){nav{display:none}.menu{display:block}.hero{grid-template-columns:1fr;padding:45px 6%}.hero-art{height:140px}.grid{grid-template-columns:1fr 1fr}.panels{grid-template-columns:1fr}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.actions .secondary{display:none}.hero h1{font-size:39px}.stats{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">VIEW<span>ORA</span></div>
+  <nav><a href="#home">Home</a><a href="#explore">Explore</a><a href="#studio">Creator Studio</a><a href="#wallet">Wallet</a></nav>
+  <div class="actions"><button class="btn secondary" onclick="alert('Sign in will be enabled when accounts are connected.')">Log in</button><button class="btn" onclick="alert('Account registration will be enabled after backend setup.')">Join VIEWORA</button></div>
+</header>
+<section class="hero" id="home">
+  <div><div class="eyebrow">A new way to enjoy video</div><h1>Watch. Create.<br><span style="color:var(--cyan)">Earn.</span></h1><p>Discover fresh videos, share what you love, and build your creator journey with VIEWORA.</p><button class="btn" onclick="document.getElementById('explore').scrollIntoView()">Explore videos&nbsp; →</button></div>
+  <div class="hero-art">▶</div>
+</section>
+<main class="wrap">
+  <section id="explore">
+    <div class="section-head"><div><h2>Explore videos</h2><div class="muted">Find something worth watching</div></div><span class="muted">Featured</span></div>
+    <div class="filters"><span class="chip">For you</span><span class="chip">Trending</span><span class="chip">Music</span><span class="chip">Gaming</span><span class="chip">Education</span></div>
+    <div class="grid">
+      <article class="video"><div class="thumb"><div class="play">▶</div><span class="duration">08:24</span></div><div class="vbody"><h3>Discover something amazing</h3><div class="vmeta"><span>VIEWORA Picks</span><span>Featured</span></div></div></article>
+      <article class="video"><div class="thumb two"><div class="play">▶</div><span class="duration">12:06</span></div><div class="vbody"><h3>Creative stories and ideas</h3><div class="vmeta"><span>Creator Hub</span><span>Featured</span></div></div></article>
+      <article class="video"><div class="thumb three"><div class="play">▶</div><span class="duration">05:42</span></div><div class="vbody"><h3>Learn something new today</h3><div class="vmeta"><span>Learn Daily</span><span>Featured</span></div></div></article>
+    </div>
+  </section>
+  <div class="panels">
+    <section class="panel" id="studio"><h2>Creator Studio</h2><p>Have a video to share? Your creator journey starts here.</p><label>Video title</label><input placeholder="Enter your video title"><label>Select video</label><input type="file" accept="video/*"><button class="btn" onclick="alert('Video publishing needs a secure upload server. This demo does not upload files yet.')">Upload video</button><div class="notice">Demo preview: video upload and creator accounts will work after the backend is connected.</div></section>
+    <section class="panel" id="wallet"><h2>Your wallet</h2><p>Keep track of your eligible rewards in one place.</p><div class="stats"><div class="stat"><strong>$0.00</strong><small>Balance</small></div><div class="stat"><strong>$0.00</strong><small>Total earned</small></div><div class="stat"><strong>0</strong><small>Activities</small></div></div><div class="notice">Wallet and withdrawals are display-only in this preview. No real earnings or payments are enabled.</div></section>
+  </div>
+</main>
+<footer><span>© 2026 VIEWORA. All rights reserved.</span><span>Watch. Create. Earn.</span></footer>
+</body>
+</html>
