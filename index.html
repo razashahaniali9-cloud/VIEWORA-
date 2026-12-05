@@ -170,4 +170,82 @@ async function uploadVideo() {
   }
 }
 </script>
+
+<section id="myVideos" class="authbox">
+  <h2>My Uploaded Videos</h2>
+  <p class="muted">Watch the videos you have uploaded.</p>
+
+  <button onclick="loadMyVideos()">Load My Videos</button>
+
+  <div id="myVideosList" style="margin-top:20px"></div>
+</section>
+
+<script>
+async function loadMyVideos() {
+  const list = document.getElementById("myVideosList");
+  list.textContent = "Loading your videos...";
+
+  try {
+    if (!client) throw new Error("Please log in first.");
+
+    const { data: { user }, error: userError } =
+      await client.auth.getUser();
+
+    if (userError) throw userError;
+    if (!user) throw new Error("Please log in first.");
+
+    const { data, error } = await client.storage
+      .from("videos")
+      .list(user.id, {
+        limit: 100,
+        sortBy: { column: "created_at", order: "desc" }
+      });
+
+    if (error) throw error;
+
+    const files = (data || []).filter(item => item.name);
+
+    list.replaceChildren();
+
+    if (!files.length) {
+      list.textContent = "No videos uploaded yet.";
+      return;
+    }
+
+    for (const file of files) {
+      const path = user.id + "/" + file.name;
+
+      const { data: signed, error: signedError } =
+        await client.storage
+          .from("videos")
+          .createSignedUrl(path, 3600);
+
+      if (signedError) continue;
+
+      const card = document.createElement("div");
+      card.className = "card";
+      card.style.padding = "12px";
+      card.style.marginBottom = "15px";
+
+      const heading = document.createElement("h3");
+      heading.textContent = file.name;
+
+      const video = document.createElement("video");
+      video.controls = true;
+      video.src = signed.signedUrl;
+      video.style.width = "100%";
+
+      card.append(heading, video);
+      list.appendChild(card);
+    }
+
+    if (!list.children.length) {
+      list.textContent = "Could not load video previews.";
+    }
+
+  } catch (error) {
+    list.textContent = error.message || "Could not load videos.";
+  }
+}
+</script>
 </body></html>
