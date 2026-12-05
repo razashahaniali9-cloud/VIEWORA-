@@ -92,4 +92,82 @@ async function signOut(){if(client)await client.auth.signOut()}setup();
     <p class="muted">New creator videos will appear here.</p>
   </div>
 </section>
+
+<section id="upload" class="authbox">
+  <h2>Upload Your Video</h2>
+  <p class="muted">Share your videos with the VIEWORA community.</p>
+
+  <label for="videoTitle">Video Title</label>
+  <input id="videoTitle" type="text" placeholder="Enter video title">
+
+  <label for="videoFile">Choose Video</label>
+  <input id="videoFile" type="file" accept="video/*">
+
+  <button id="uploadBtn" style="width:100%;margin-top:16px" onclick="uploadVideo()">
+    Upload Video
+  </button>
+
+  <p id="uploadMessage" role="status"></p>
+</section>
+
+<script>
+async function uploadVideo() {
+  const msg = document.getElementById("uploadMessage");
+  const btn = document.getElementById("uploadBtn");
+  const title = document.getElementById("videoTitle").value.trim();
+  const file = document.getElementById("videoFile").files[0];
+
+  msg.textContent = "";
+
+  if (!client) {
+    msg.textContent = "Authentication is not ready. Refresh the page.";
+    return;
+  }
+
+  if (!title || !file) {
+    msg.textContent = "Enter a title and choose a video.";
+    return;
+  }
+
+  if (!file.type.startsWith("video/")) {
+    msg.textContent = "Please select a video file.";
+    return;
+  }
+
+  if (file.size > 50 * 1024 * 1024) {
+    msg.textContent = "Video must be smaller than 50 MB.";
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = "Uploading...";
+
+  try {
+    const { data: { user }, error: userError } =
+      await client.auth.getUser();
+
+    if (userError) throw userError;
+    if (!user) throw new Error("Please log in first.");
+
+    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+    const path = user.id + "/" + Date.now() + "-" + safeName;
+
+    const { error } = await client.storage
+      .from("videos")
+      .upload(path, file, { contentType: file.type });
+
+    if (error) throw error;
+
+    msg.textContent = "Video uploaded successfully!";
+    document.getElementById("videoTitle").value = "";
+    document.getElementById("videoFile").value = "";
+
+  } catch (error) {
+    msg.textContent = error.message || "Upload failed.";
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Upload Video";
+  }
+}
+</script>
 </body></html>
