@@ -257,7 +257,7 @@ async function loadMyVideos() {
   <input id="creatorName" type="text" placeholder="Enter your name">
 
   <label for="creatorPhoto">Profile Picture URL</label>
-  <input id="creatorPhoto" type="url" placeholder="Paste image URL">
+  <input id="creatorPhoto" type="file" accept="image/*">
 
   <label for="creatorBio">About You</label>
   <textarea id="creatorBio" rows="4"
@@ -279,13 +279,12 @@ async function loadMyVideos() {
 </section>
 
 <script>
+ 
 async function saveCreatorProfile() {
   const msg = document.getElementById("profileMessage");
   const name = document.getElementById("creatorName").value.trim();
   const bio = document.getElementById("creatorBio").value.trim();
-  const avatar = document.getElementById("creatorPhoto").value.trim();
-
-  msg.textContent = "";
+  const file = document.getElementById("creatorPhoto").files[0];
 
   try {
     if (!client) throw new Error("Please log in first.");
@@ -297,11 +296,46 @@ async function saveCreatorProfile() {
     if (!user) throw new Error("Please log in first.");
     if (!name) throw new Error("Please enter your name.");
 
+    const { data: oldProfile, error: oldError } = await client
+      .from("profiles")
+      .select("avatar_url")
+      .eq("id", user.id)
+      .maybeSingle();
+
+    if (oldError) throw oldError;
+
+    let avatar = oldProfile?.avatar_url || null;
+
+    if (file) {
+      if (!file.type.startsWith("image/")) {
+        throw new Error("Please select an image.");
+      }
+
+      if (file.size > 5 * 1024 * 1024) {
+        throw new Error("Image must be smaller than 5 MB.");
+      }
+
+      const extension = file.name.split(".").pop().replace(/[^a-zA-Z0-9]/g, "");
+      const path = user.id + "/" + Date.now() + "." + extension;
+
+      const { error: uploadError } = await client.storage
+        .from("avatars")
+        .upload(path, file, { contentType: file.type });
+
+      if (uploadError) throw uploadError;
+
+      const { data: publicData } = client.storage
+        .from("avatars")
+        .getPublicUrl(path);
+
+      avatar = publicData.publicUrl;
+    }
+
     const { error } = await client.from("profiles").upsert({
       id: user.id,
       full_name: name,
       bio: bio,
-      avatar_url: avatar || null
+      avatar_url: avatar
     }, { onConflict: "id" });
 
     if (error) throw error;
@@ -310,14 +344,13 @@ async function saveCreatorProfile() {
     document.getElementById("previewBio").textContent = bio || "No introduction added yet.";
 
     const photo = document.getElementById("previewPhoto");
+
     if (avatar) {
       photo.src = avatar;
       photo.style.display = "block";
-    } else {
-      photo.removeAttribute("src");
-      photo.style.display = "none";
     }
 
+    document.getElementById("creatorPhoto").value = "";
     msg.textContent = "Creator profile saved successfully!";
 
   } catch (error) {
@@ -326,6 +359,40 @@ async function saveCreatorProfile() {
 }
 
 async function loadCreatorProfile() {
+  try {
+    if (!client) return;
+
+    const { data: { user } } = await client.auth.getUser();
+    if (!user) return;
+
+    const { data, error } = await client
+      .from("profiles")
+      .select("full_name,bio,avatar_url")
+      .eq("id", user.id)
+      .maybeSingle();
+
+    if (error) throw error;
+    if (!data) return;
+
+    document.getElementById("creatorName").value = data.full_name || "";
+    document.getElementById("creatorBio").value = data.bio || "";
+
+    document.getElementById("previewName").textContent =
+      data.full_name || "Your Creator Name";
+
+    document.getElementById("previewBio").textContent =
+      data.bio || "Your introduction will appear here.";
+
+    if (data.avatar_url) {
+      const photo = document.getElementById("previewPhoto");
+      photo.src = data.avatar_url;
+      photo.style.display = "block";
+    }
+  } catch (error) {
+    document.getElementById("profileMessage").textContent = error.message;
+  }
+  }
+  {
   try {
     if (!client) return;
 
