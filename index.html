@@ -34,7 +34,7 @@ footer{border-top:1px solid var(--line);padding:25px 6%;color:var(--muted);font-
 <div class="card"><div class="thumb three">▶</div><div class="cardbody"><h3>Learn something new today</h3><span class="muted">Learn Daily</span></div></div></div></section>
 <section id="account" class="authbox">
 <div id="authForm"><h2>Welcome to VIEWORA</h2><p class="muted">Create an account or log in to continue.</p>
-<div class="tabs"><button id="signupTab" class="active" onclick="setMode('signup')">Sign up</button><button id="loginTab" class="secondary" onclick="setMode('login')">Log in</button></div>
+<div class="tabs"><button id="signupTab" class="active" onclick="setMode('signup')">Sign up</button><button id="loginTab" class="secondary" onclick="document.getElementById('submitBtn').textContent='Log in';document.getElementById('signupTab').className='secondary';this.className='active';mode='login';">Log in</button></div>
 <label for="email">Email address</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com">
 <label for="password">Password</label><input id="password" type="password" autocomplete="new-password" placeholder="At least 6 characters">
 <button id="submitBtn" style="width:100%;margin-top:16px" onclick="submitAuth()">Create account</button><div id="message" role="status"></div>
