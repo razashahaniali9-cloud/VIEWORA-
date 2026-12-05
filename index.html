@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#090d18">
+<title>VIEWORA — Watch. Create. Earn.</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#090d18;--panel:#121a2b;--text:#f5f7ff;--muted:#9ba8c2;--accent:#7867ff;--cyan:#35d6c4;--line:#26324a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,system-ui,sans-serif}
+header{height:70px;display:flex;justify-content:space-between;align-items:center;padding:0 6%;background:#0d1321;border-bottom:1px solid var(--line)}
+.brand{font-weight:900;font-size:25px;letter-spacing:1.5px}.brand span{color:var(--accent)}
+nav{display:flex;gap:20px}nav a{color:#c5cce0;text-decoration:none;font-size:14px}
+button{border:0;border-radius:9px;padding:12px 17px;background:var(--accent);color:white;font-weight:bold;cursor:pointer}
+button.secondary{background:#202b43;border:1px solid #35415d}
+.hero{padding:60px 7%;background:radial-gradient(ellipse at 80% 20%,#30266c 0,transparent 42%),linear-gradient(115deg,#141d36,#0c1220);display:grid;grid-template-columns:1.2fr .8fr;gap:25px;align-items:center}
+.eyebrow{color:var(--cyan);font-size:12px;font-weight:bold;letter-spacing:2px}.hero h1{font-size:clamp(38px,5vw,58px);line-height:1.05;margin:14px 0}.hero p{color:#bdc7dc;line-height:1.7}.art{height:210px;border:1px solid #514a91;border-radius:22px;background:linear-gradient(135deg,#31266d,#1a4560);display:grid;place-items:center;font-size:70px}
+main{max-width:1100px;margin:auto;padding:30px 5%}.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h2{font-size:22px}.muted{color:var(--muted);font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}.thumb{height:145px;display:grid;place-items:center;font-size:42px;background:linear-gradient(135deg,#34336f,#1c6470)}.thumb.two{background:linear-gradient(135deg,#713c70,#263e75)}.thumb.three{background:linear-gradient(135deg,#754b29,#344d71)}.cardbody{padding:14px}.cardbody h3{font-size:15px;margin:0 0 7px}
+.authbox{max-width:480px;margin:35px auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:23px}
+.tabs{display:flex;gap:8px;margin-bottom:18px}.tabs button{flex:1}.tabs button.active{background:var(--cyan);color:#07151b}
+label{display:block;font-size:13px;color:#cbd3e5;margin:12px 0 5px}input{width:100%;padding:13px;border-radius:9px;border:1px solid #35415d;background:#0b1220;color:white}
+#message{font-size:13px;line-height:1.5;margin-top:12px;color:var(--cyan);overflow-wrap:anywhere}.small{font-size:12px;color:var(--muted);line-height:1.5}.hidden{display:none}
+footer{border-top:1px solid var(--line);padding:25px 6%;color:var(--muted);font-size:12px;margin-top:35px}
+@media(max-width:700px){nav{display:none}.hero{grid-template-columns:1fr;padding:42px 6%}.art{height:130px}.cards{grid-template-columns:1fr}.authbox{margin:25px 0}}
+</style></head>
+<body>
+<header><div class="brand">VIEW<span>ORA</span></div><nav><a href="#home">Home</a><a href="#explore">Explore</a><a href="#account">Account</a></nav><button id="topAuth" onclick="document.getElementById('account').scrollIntoView()">Join VIEWORA</button></header>
+<section class="hero" id="home"><div><div class="eyebrow">A NEW WAY TO ENJOY VIDEO</div><h1>Watch. Create.<br><span style="color:var(--cyan)">Earn.</span></h1><p>Discover fresh videos, share what you love, and build your creator journey with VIEWORA.</p><button onclick="document.getElementById('explore').scrollIntoView()">Explore videos →</button></div><div class="art">▶</div></section>
+<main>
+<section id="explore"><div class="row"><div><h2>Explore videos</h2><div class="muted">Find something worth watching</div></div><span class="muted">Featured</span></div><div class="cards">
+<div class="card"><div class="thumb">▶</div><div class="cardbody"><h3>Discover something amazing</h3><span class="muted">VIEWORA Picks</span></div></div>
+<div class="card"><div class="thumb two">▶</div><div class="cardbody"><h3>Creative stories and ideas</h3><span class="muted">Creator Hub</span></div></div>
+<div class="card"><div class="thumb three">▶</div><div class="cardbody"><h3>Learn something new today</h3><span class="muted">Learn Daily</span></div></div></div></section>
+<section id="account" class="authbox">
+<div id="authForm"><h2>Welcome to VIEWORA</h2><p class="muted">Create an account or log in to continue.</p>
+<div class="tabs"><button id="signupTab" class="active" onclick="setMode('signup')">Sign up</button><button id="loginTab" class="secondary" onclick="setMode('login')">Log in</button></div>
+<label for="email">Email address</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com">
+<label for="password">Password</label><input id="password" type="password" autocomplete="new-password" placeholder="At least 6 characters">
+<button id="submitBtn" style="width:100%;margin-top:16px" onclick="submitAuth()">Create account</button><div id="message" role="status"></div>
+<p class="small">Your account is handled by Supabase authentication. Never share your password with anyone.</p></div>
+<div id="signedIn" class="hidden"><h2>Your account</h2><p id="userEmail"></p><p class="muted">You are signed in to VIEWORA.</p><button class="secondary" onclick="signOut()">Log out</button></div>
+</section></main><footer>© 2026 VIEWORA. Watch. Create. Earn.</footer>
+<script>
+/* Replace these two placeholders with your Supabase Project URL and Publishable key. */
+const SUPABASE_URL = "PASTE_YOUR_PROJECT_URL_HERE";
+const SUPABASE_PUBLISHABLE_KEY = "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
+let client=null,mode="signup";const message=document.getElementById("message");
+function setMode(next){mode=next;document.getElementById("signupTab").className=next==="signup"?"active":"secondary";document.getElementById("loginTab").className=next==="login"?"active":"secondary";document.getElementById("submitBtn").textContent=next==="signup"?"Create account":"Log in";document.getElementById("password").autocomplete=next==="signup"?"new-password":"current-password";message.textContent=""}
+function setup(){if(SUPABASE_URL.includes("PASTE_")||SUPABASE_PUBLISHABLE_KEY.includes("PASTE_")){message.textContent="Setup needed: add your Supabase Project URL and Publishable key in this file first.";return}if(!window.supabase){message.textContent="Could not load authentication library. Check your internet connection.";return}client=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);client.auth.getSession().then(({data})=>showSession(data.session));client.auth.onAuthStateChange((_event,session)=>showSession(session))}
+function showSession(session){document.getElementById("authForm").classList.toggle("hidden",!!session);document.getElementById("signedIn").classList.toggle("hidden",!session);document.getElementById("topAuth").textContent=session?"My account":"Join VIEWORA";if(session)document.getElementById("userEmail").textContent=session.user.email||"Signed in"}
+async function submitAuth(){if(!client){setup();if(!client)return}const email=document.getElementById("email").value.trim(),password=document.getElementById("password").value;message.textContent="";if(!email||!password){message.textContent="Please enter your email and password.";return}if(password.length<6){message.textContent="Password must be at least 6 characters.";return}const btn=document.getElementById("submitBtn");btn.disabled=true;btn.textContent="Please wait...";try{const result=mode==="signup"?await client.auth.signUp({email,password}):await client.auth.signInWithPassword({email,password});if(result.error)throw result.error;if(mode==="signup"&&!result.data.session)message.textContent="Account created. Check your email for a confirmation link, then log in.";else message.textContent=mode==="signup"?"Account created successfully.":"Logged in successfully."}catch(e){message.textContent=e.message||"Something went wrong. Please try again."}finally{btn.disabled=false;btn.textContent=mode==="signup"?"Create account":"Log in"}}
+async function signOut(){if(client)await client.auth.signOut()}setup();
+</script></body></html>
