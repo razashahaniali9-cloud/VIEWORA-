@@ -39,7 +39,29 @@ footer{border-top:1px solid var(--line);padding:25px 6%;color:var(--muted);font-
 <label for="password">Password</label><input id="password" type="password" autocomplete="new-password" placeholder="At least 6 characters">
 <button id="submitBtn" style="width:100%;margin-top:16px" onclick="submitAuth()">Create account</button><div id="message" role="status"></div>
 <p class="small">Your account is handled by Supabase authentication. Never share your password with anyone.</p></div>
-<div id="signedIn" class="hidden"><h2>Your account</h2><p id="userEmail"></p><p class="muted">You are signed in to VIEWORA.</p><button class="secondary" onclick="signOut()">Log out</button></div>
+<div id="signedIn" class="hidden">
+  <h2>Welcome to VIEWORA!</h2>
+  <p id="userEmail"></p>
+  <p class="muted">Your account dashboard</p>
+
+  <div class="card">
+    <h3>My Wallet</h3>
+    <h2>Rs 0</h2>
+    <p class="muted">Available balance</p>
+  </div>
+
+  <div class="card">
+    <h3>Videos Watched</h3>
+    <h2>0</h2>
+  </div>
+
+  <div class="card">
+    <h3>Creator Earnings</h3>
+    <h2>Rs 0</h2>
+  </div>
+
+  <button class="secondary" onclick="signOut()">Log out</button>
+</div>
 </section></main><footer>© 2026 VIEWORA. Watch. Create. Earn.</footer>
 <script>
 /* Replace these two placeholders with your Supabase Project URL and Publishable key. */
